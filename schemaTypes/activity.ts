@@ -4,7 +4,19 @@ import { AvailableIcons } from '../src/components/Icon/Icon.types';
 import { RenderIcon } from '../src/components/Icon/Icon.utils';
 import { defineDatetimeField } from '../src/fields/datetime';
 
-const MULTI_DAY_TYPES = ['multi', 'weekend', 'camp']
+const sharedSiteConfigurationResponse = await fetch(
+  'https://beta.haegepoorters.be/api/integrations/studio/config',
+)
+
+const sharedSiteConfiguration = await sharedSiteConfigurationResponse.json()
+const activityTypes: any[] = sharedSiteConfiguration.ACTIVITY_TYPES
+
+const MULTI_DAY_TYPES = [
+  'multi',
+  'weekend',
+  'camp',
+  ...activityTypes.map((type) => type.isMultiDay),
+]
 
 export const activityType = defineType({
   name: 'activity',
@@ -63,13 +75,28 @@ export const activityType = defineType({
       initialValue: 'default',
       options: {
         layout: 'dropdown',
-        list: [
-          {title: 'Vergadering', value: 'default'},
-          {title: 'Meerdaagse', value: 'multi'},
-          {title: 'Weekend', value: 'weekend'},
-          {title: 'Kamp', value: 'camp'},
-          {title: 'Geen vergadering', value: 'none'},
-        ],
+        list: [...activityTypes.map((type) => ({title: type.label, value: type.name}))],
+      },
+    }),
+    defineField({
+      name: 'link',
+      title: 'Linken aan gerelateerde activiteit',
+      type: 'reference',
+      description:
+        'Je kan deze activiteit linken aan een andere activiteit. De gegevens van de gelinkte activiteit worden overgenomen waar relevant.',
+      to: [{type: 'activity'}],
+      hidden: ({document}) => {
+        return !document?.type || document?.type !== 'linked'
+      },
+      validation: (rule) => {
+        // if type is linked
+        return rule.custom((field, context) => {
+          const isLinked = context.document?.type === 'linked'
+          if (isLinked && !field) {
+            return 'Gelinkte activiteit is verplicht'
+          }
+          return true
+        })
       },
     }),
     defineDatetimeField({
