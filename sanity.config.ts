@@ -9,6 +9,7 @@ import { articleType } from './schemaTypes/article';
 import { contentType } from './schemaTypes/content';
 import { entityType } from './schemaTypes/entity';
 import { groupType } from './schemaTypes/group';
+import { noticeType } from './schemaTypes/notice';
 import { roleType } from './schemaTypes/role';
 import { staffType } from './schemaTypes/staff';
 import { RenderIcon } from './src/components/Icon/Icon.utils';
@@ -23,6 +24,7 @@ const SUPPORTED_SCHEMATYPES = [
   staffType,
   roleType,
   entityType,
+  noticeType,
 ]
 
 dayjs.locale('nl-be')

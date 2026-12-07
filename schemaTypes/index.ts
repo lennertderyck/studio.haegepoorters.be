@@ -2,6 +2,7 @@ import { activityType } from './activity';
 import { articleType } from './article';
 import { contentType } from './content';
 import { groupType } from './group';
+import { noticeType } from './notice';
 import { roleType } from './role';
 import { staffType } from './staff';
 
@@ -12,4 +13,5 @@ export const MAIN_CONTENT_TYPES = [
   groupType,
   staffType,
   roleType,
+  noticeType,
 ]
