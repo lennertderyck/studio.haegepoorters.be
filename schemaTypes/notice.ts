@@ -94,7 +94,7 @@ export const noticeType = defineType({
               name: "url",
               title: "URL",
               description: "De URL waar de link naartoe verwijst",
-              type: "url"
+              type: "string"
             })
           ]
         }),
